@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 ### Added
 
 - `-r csv` writes `report.csv` with one row per test (clause, title, status,
@@ -95,4 +97,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as a Property_List and failed with `ValueError: -`. The tester now decodes the value
   with its own common property types.
 
-[Unreleased]: https://github.com/bacnet-stack/bacpicker/commits/default
+[Unreleased]: https://github.com/bacnet-stack/bacpicker/compare/v0.1.0...default
+[0.1.0]: https://github.com/bacnet-stack/bacpicker/releases/tag/v0.1.0
