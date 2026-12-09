@@ -108,6 +108,17 @@ submitting:
 6. Open a pull request describing the change and, for test changes, the standard
    text it implements.
 
+## Releasing
+
+Publish goes through GitHub Actions, not a token on a laptop.
+
+1. Set `version` in `pyproject.toml` and `__version__` in `bacpicker/__init__.py` to the same `N.N.N`.
+2. Move `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) to that version.
+3. Merge to `default`.
+4. Tag `vN.N.N` on that commit and push the tag. `.github/workflows/publish.yml` builds the sdist and wheel and uploads them to PyPI.
+
+The PyPI project trusts this repository once. On [PyPI publishing](https://pypi.org/manage/account/publishing/), add a pending publisher with project name `bacpicker`, owner `bacnet-stack`, repository `bacpicker`, workflow `publish.yml`, and environment `pypi`.
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the

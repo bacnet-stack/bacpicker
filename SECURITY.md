@@ -2,9 +2,12 @@
 
 ## Supported versions
 
-BACpicker has not yet made a release. Security fixes are made on the `default` branch
-and will be included in the next release. Once releases are made, only the latest
-release is supported.
+| Version | Supported |
+| --- | --- |
+| 0.1.0 | yes |
+
+Security fixes land on the `default` branch and ship in the next release. Only the
+latest release is supported.
 
 ## Reporting a vulnerability
 

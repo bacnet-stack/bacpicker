@@ -10,11 +10,28 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
+authors = [
+    { name = "Steve Karg", email = "skarg@users.sourceforge.net" },
+]
+keywords = ["bacnet", "ashrae", "conformance"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: System :: Networking",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = ["bacpypes3[ifaddr]>=0.1.0"]
 
 [project.urls]
 Homepage = "https://github.com/bacnet-stack/bacpicker"
+Repository = "https://github.com/bacnet-stack/bacpicker"
 Issues = "https://github.com/bacnet-stack/bacpicker/issues"
+Changelog = "https://github.com/bacnet-stack/bacpicker/blob/default/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "pytest-asyncio>=0.23", "pyright", "ruff"]

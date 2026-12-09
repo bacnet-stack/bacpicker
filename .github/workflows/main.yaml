@@ -52,3 +52,41 @@ jobs:
 
       - name: Self-tests
         run: python -m pytest -q
+
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Wheel contains the command and reference data
+        run: |
+          python - << 'PY'
+          import glob
+          import zipfile
+
+          wheel = glob.glob("dist/*-py3-none-any.whl")
+          assert len(wheel) == 1, wheel
+          with zipfile.ZipFile(wheel[0]) as archive:
+              names = archive.namelist()
+              for name in (
+                  "bacpicker/data/bacnet-object-types.xml",
+                  "bacpicker/data/bacnet-data-types.xml",
+                  "bacpicker/data/bibbs.json",
+                  "bacpicker/data/revisions.json",
+              ):
+                  assert name in names, name
+              entry = next(n for n in names if n.endswith(".dist-info/entry_points.txt"))
+              text = archive.read(entry).decode()
+              assert "bacpicker = bacpicker.cli:main" in text, text
+              assert not any(n.startswith("selftests/") or n.startswith("tools/") for n in names)
+          print(wheel[0])
+          PY

@@ -65,6 +65,12 @@ the procedure's minimum, or when it would modify the IUT and `--allow-writes` is
 Requires Python 3.9 or later.
 
 ```sh
+pip install bacpicker
+```
+
+That installs the `bacpicker` command. To work on a checkout:
+
+```sh
 python3 -m venv .venv
 .venv/bin/pip install -e '.[dev]'
 source .venv/bin/activate
